@@ -1,0 +1,6 @@
+export { Nav } from './Nav'
+export { HowItWorks } from './HowItWorks'
+export { WhatYouGet } from './WhatYouGet'
+export { ComparisonTeaser } from './ComparisonTeaser'
+export { CTA } from './CTA'
+export { Footer } from './Footer'

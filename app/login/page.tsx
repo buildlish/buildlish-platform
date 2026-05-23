@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Cloud, Loader2 } from 'lucide-react'
+import { Loader2, ArrowRight, Sparkles } from 'lucide-react'
 import { useAuth, apiFetch } from '@/lib/auth'
 
 export default function LoginPage() {
@@ -18,84 +18,116 @@ export default function LoginPage() {
     e.preventDefault()
     setError('')
     setLoading(true)
-
     try {
       const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify({ username: email, password }),
       })
-
-      // Gateway returns { success, data: { token, user } }
       const payload = res.data || res
       if (payload.token) {
-        const u = payload.user || {}
-        setAuth(payload.token, {
-          id: u.id || '',
-          name: u.displayName || u.firstName || email,
-          email: u.email || email,
-          avatar: u.avatar,
-        })
-        router.push('/dashboard')
+        setAuth(payload.token, payload.user)
+        // If the JWT carries a tenant subdomain, redirect there. Otherwise
+        // land on the marketing site — the subdomain middleware handles
+        // tenant routing from the Host header.
+        const sub = payload.user?.workspaceSubdomain
+        if (sub) {
+          window.location.href = `https://${sub}.buildlish.com`
+        } else {
+          router.push('/')
+        }
+      } else {
+        throw new Error('Login response missing token')
       }
     } catch (err: any) {
-      setError(err.message)
+      setError(err.message || 'Login failed')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-sm w-full">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center">
-              <Cloud size={22} className="text-white" />
-            </div>
+    <div className="min-h-screen flex flex-col">
+      <header className="border-b border-white/[0.04]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+          <Link href="/" className="flex items-center gap-2">
+            <img src="/logo-white.svg" alt="Buildlish" className="h-6" />
           </Link>
-          <h1 className="text-2xl font-bold mb-2">Welcome back</h1>
-          <p className="text-gray-500 text-sm">Sign in to your Buildlish account</p>
+          <Link href="/signup" className="text-[13px] text-gray-400 hover:text-white">Create account</Link>
         </div>
+      </header>
 
-        {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm px-4 py-3 rounded-lg mb-4">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-5">
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Email or Username</label>
-            <input
-              type="text"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required autoFocus
-              className="input"
-              placeholder="john@company.com"
-            />
+      <div className="flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md">
+          <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+            <div className="absolute top-[-300px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-brand-500/[0.08] rounded-full blur-[140px] animate-glow-pulse" />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              className="input"
-              placeholder="Enter password"
-            />
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-full px-3.5 py-1 text-[12px] text-gray-300 mb-5">
+              <Sparkles size={12} className="text-brand-400" />
+              Welcome back
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+              Sign in to Buildlish
+            </h1>
+            <p className="text-[14px] text-gray-400">
+              We'll route you to your workspace automatically.
+            </p>
           </div>
 
-          <button type="submit" disabled={loading} className="btn-primary w-full !py-3">
-            {loading ? <><Loader2 size={16} className="animate-spin" /> Signing in...</> : 'Sign In'}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-[13px] font-medium text-gray-300 mb-2">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-[13px] font-medium text-gray-300">Password</label>
+                <Link href="/forgot" className="text-[12px] text-gray-500 hover:text-white">
+                  Forgot?
+                </Link>
+              </div>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Your password"
+                autoComplete="current-password"
+                className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+              />
+            </div>
 
-        <p className="text-center text-sm text-gray-400 mt-6">
-          Don't have an account? <Link href="/signup" className="text-brand-600 hover:underline">Create workspace</Link>
-        </p>
+            {error && (
+              <div className="rounded-lg border border-red-500/30 bg-red-500/[0.06] text-red-300 text-[13px] px-3.5 py-2.5">
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full inline-flex items-center justify-center gap-2 bg-white text-[#09090b] font-semibold rounded-xl px-5 py-3 text-sm hover:bg-gray-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            >
+              {loading ? <Loader2 size={15} className="animate-spin" /> : null}
+              Sign in
+              <ArrowRight size={15} />
+            </button>
+
+            <p className="text-[12px] text-gray-500 text-center pt-2">
+              New here?{' '}
+              <Link href="/signup" className="text-gray-300 hover:text-white underline">
+                Create a workspace
+              </Link>
+            </p>
+          </form>
+        </div>
       </div>
     </div>
   )

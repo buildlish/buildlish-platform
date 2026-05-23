@@ -1,188 +1,218 @@
 'use client'
 
-import { Suspense, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { Suspense, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Cloud, Loader2, CheckCircle2 } from 'lucide-react'
-import { useAuth, apiFetch } from '@/lib/auth'
+import { Sparkles, Loader2, ArrowRight, Globe } from 'lucide-react'
 
 export default function SignupPageWrapper() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" /></div>}>
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="animate-spin text-brand-400" />
+      </div>
+    }>
       <SignupPage />
     </Suspense>
   )
 }
 
+// ─── Helpers ───────────────────────────────────────────────
+
+function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40)
+}
+
+// ─── The page ──────────────────────────────────────────────
+
 function SignupPage() {
   const router = useRouter()
-  const params = useSearchParams()
-  const planCode = params.get('plan')
-  const { setAuth } = useAuth()
 
-  const [form, setForm] = useState({
-    name: '', email: '', password: '', companyName: '', tenantCode: '',
-  })
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [codeStatus, setCodeStatus] = useState<'idle' | 'checking' | 'available' | 'taken'>('idle')
-  const [success, setSuccess] = useState<{ loginUrl: string; tenantCode: string } | null>(null)
+  const [prompt, setPrompt] = useState('')
+  const [businessName, setBusinessName] = useState('')
+  const [subdomain, setSubdomain] = useState('')
+  const [subdomainTouched, setSubdomainTouched] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm(prev => ({ ...prev, [field]: e.target.value }))
+  // Pull the prompt the visitor typed on the homepage if it was stashed
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const stashed = sessionStorage.getItem('bl_prompt')
+    if (stashed) setPrompt(stashed)
+  }, [])
 
-  // Auto-generate tenant code from company name
-  const handleCompanyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value
-    setForm(prev => ({
-      ...prev,
-      companyName: val,
-      tenantCode: prev.tenantCode || val.toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').slice(0, 30),
-    }))
-  }
+  // Auto-derive subdomain from business name until the user edits it
+  useEffect(() => {
+    if (!subdomainTouched) setSubdomain(slugify(businessName))
+  }, [businessName, subdomainTouched])
 
-  const handleCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '')
-    setForm(prev => ({ ...prev, tenantCode: raw }))
-    setCodeStatus('idle')
-
-    if (raw.length >= 3) {
-      setCodeStatus('checking')
-      fetch(`/api/signup/check-code/${raw}`)
-        .then(r => r.json())
-        .then(d => setCodeStatus(d.available ? 'available' : 'taken'))
-        .catch(() => setCodeStatus('idle'))
-    }
-  }
+  const subdomainValid = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])?$/.test(subdomain)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
+    setError(null)
 
+    if (!prompt.trim()) return setError('Tell us what your business does first.')
+    if (!businessName.trim()) return setError('Pick a name for your workspace.')
+    if (!subdomainValid) return setError('Subdomain must be lowercase letters, numbers, or dashes (3–40 chars).')
+    if (!email.includes('@')) return setError('Enter a valid email.')
+    if (password.length < 8) return setError('Password must be at least 8 characters.')
+
+    setSubmitting(true)
     try {
-      const payload: any = { ...form }
-      if (planCode) payload.planCode = planCode
-
-      const data = await apiFetch('/api/signup', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      })
-
-      if (data.success) {
-        setSuccess({
-          loginUrl: data.data.loginUrl,
-          tenantCode: data.data.tenantCode,
-        })
-
-        // If we get a token back, auto-login
-        if (data.data.token) {
-          setAuth(data.data.token, { id: '', name: form.name, email: form.email })
-          router.push('/dashboard')
-        }
+      // Stash the provisioning context for the welcome screen — the real
+      // provisioning API (POST /api/workspaces/provision) is built next.
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem(
+          'bl_provisioning',
+          JSON.stringify({ prompt, businessName, subdomain, email }),
+        )
+        sessionStorage.removeItem('bl_prompt')
       }
+      router.push('/welcome')
     } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
+      setError(err.message || 'Something went wrong. Please try again.')
+      setSubmitting(false)
     }
   }
 
-  if (success) {
-    return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md w-full text-center">
-          <CheckCircle2 size={64} className="text-green-500 mx-auto mb-6" />
-          <h1 className="text-2xl font-bold mb-2">Workspace Created!</h1>
-          <p className="text-gray-500 mb-6">
-            Your workspace <strong>{success.tenantCode}</strong> is ready. You can now log in and start building.
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm mb-6">
-            {success.loginUrl}
-          </div>
-          <div className="flex gap-3 justify-center">
-            <a href={success.loginUrl} className="btn-primary">Go to Workspace</a>
-            <Link href="/dashboard" className="btn-outline">Dashboard</Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center">
-              <Cloud size={22} className="text-white" />
-            </div>
+    <div className="min-h-screen flex flex-col">
+      {/* Minimal nav */}
+      <header className="border-b border-white/[0.04]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+          <Link href="/" className="flex items-center gap-2">
+            <img src="/logo-white.svg" alt="Buildlish" className="h-6" />
           </Link>
-          <h1 className="text-2xl font-bold mb-2">Create your workspace</h1>
-          <p className="text-gray-500 text-sm">14-day free trial. No credit card required.</p>
-          {planCode && (
-            <span className="inline-flex items-center gap-1.5 bg-brand-50 dark:bg-brand-950 text-brand-700 text-xs font-medium px-3 py-1 rounded-full mt-3">
-              {planCode.charAt(0).toUpperCase() + planCode.slice(1)} plan
-            </span>
-          )}
+          <Link href="/login" className="text-[13px] text-gray-400 hover:text-white">Sign in</Link>
         </div>
+      </header>
 
-        {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm px-4 py-3 rounded-lg mb-4">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-5">
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Full Name</label>
-            <input value={form.name} onChange={set('name')} required className="input" placeholder="John Doe" />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Work Email</label>
-            <input type="email" value={form.email} onChange={set('email')} required className="input" placeholder="john@company.com" />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Password</label>
-            <input type="password" value={form.password} onChange={set('password')} required minLength={8} className="input" placeholder="At least 8 characters" />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Company Name</label>
-            <input value={form.companyName} onChange={handleCompanyChange} required className="input" placeholder="Acme Inc." />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1.5">Workspace URL</label>
-            <div className="relative">
-              <input
-                value={form.tenantCode}
-                onChange={handleCodeChange}
-                required minLength={3} maxLength={50}
-                className="input pr-10 font-mono"
-                placeholder="my-company"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-lg">
-                {codeStatus === 'checking' && <Loader2 size={16} className="animate-spin text-gray-400" />}
-                {codeStatus === 'available' && <span className="text-green-500">&#10003;</span>}
-                {codeStatus === 'taken' && <span className="text-red-500">&#10007;</span>}
-              </span>
+      <div className="flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-xl">
+          {/* Heading */}
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-full px-3.5 py-1 text-[12px] text-gray-300 mb-5">
+              <Sparkles size={12} className="text-brand-400" />
+              Provision your workspace
             </div>
-            <p className="text-xs text-gray-400 mt-1">
-              {form.tenantCode ? `${form.tenantCode}.buildlish.com` : 'your-code.buildlish.com'}
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+              Let's build your business
+            </h1>
+            <p className="text-[14px] text-gray-400">
+              Free forever for one business · No credit card required
             </p>
           </div>
 
-          <button type="submit" disabled={loading || codeStatus === 'taken'} className="btn-primary w-full !py-3">
-            {loading ? <><Loader2 size={16} className="animate-spin" /> Creating workspace...</> : 'Create Workspace'}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* The prompt — locked unless user wants to edit */}
+            <div>
+              <label className="block text-[13px] font-medium text-gray-300 mb-2">
+                What does your business do?
+              </label>
+              <textarea
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                rows={3}
+                placeholder="A car dealership with 30 vehicles, lead pipeline, financing quotes…"
+                className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-3 text-[14px] outline-none placeholder:text-gray-600 resize-none"
+              />
+            </div>
 
-        <p className="text-center text-sm text-gray-400 mt-6">
-          Already have an account? <Link href="/login" className="text-brand-600 hover:underline">Sign in</Link>
-        </p>
+            {/* Business name + subdomain */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[13px] font-medium text-gray-300 mb-2">Business name</label>
+                <input
+                  value={businessName}
+                  onChange={(e) => setBusinessName(e.target.value)}
+                  placeholder="Acme Cars"
+                  className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+                />
+              </div>
+              <div>
+                <label className="block text-[13px] font-medium text-gray-300 mb-2">Workspace URL</label>
+                <div className="flex items-stretch rounded-xl bg-white/[0.02] border border-white/[0.08] focus-within:border-white/[0.16] overflow-hidden">
+                  <input
+                    value={subdomain}
+                    onChange={(e) => { setSubdomain(slugify(e.target.value)); setSubdomainTouched(true) }}
+                    placeholder="acme-cars"
+                    className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-[14px] outline-none placeholder:text-gray-600 font-mono"
+                  />
+                  <div className="flex items-center px-3 text-[12.5px] text-gray-500 bg-white/[0.02] border-l border-white/[0.06]">
+                    .buildlish.com
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Email + password */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[13px] font-medium text-gray-300 mb-2">Email</label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+                />
+              </div>
+              <div>
+                <label className="block text-[13px] font-medium text-gray-300 mb-2">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  autoComplete="new-password"
+                  className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="rounded-lg border border-red-500/30 bg-red-500/[0.06] text-red-300 text-[13px] px-3.5 py-2.5">
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 bg-white text-[#09090b] font-semibold rounded-xl px-5 py-3 text-sm hover:bg-gray-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            >
+              {submitting ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
+              Build my workspace
+              <ArrowRight size={15} />
+            </button>
+
+            <p className="text-[12px] text-gray-500 text-center">
+              <Globe size={11} className="inline align-text-bottom mr-1" />
+              Your workspace will go live at{' '}
+              <span className="text-gray-300 font-mono">
+                {subdomain || 'your-business'}.buildlish.com
+              </span>
+            </p>
+
+            <p className="text-[12px] text-gray-500 text-center">
+              Already have an account?{' '}
+              <Link href="/login" className="text-gray-300 hover:text-white underline">
+                Sign in
+              </Link>
+            </p>
+          </form>
+        </div>
       </div>
     </div>
   )
