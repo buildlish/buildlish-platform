@@ -26,9 +26,6 @@ export default function LoginPage() {
       const payload = res.data || res
       if (payload.token) {
         setAuth(payload.token, payload.user)
-        // If the JWT carries a tenant subdomain, redirect there. Otherwise
-        // land on the marketing site — the subdomain middleware handles
-        // tenant routing from the Host header.
         const sub = payload.user?.workspaceSubdomain
         if (sub) {
           window.location.href = `https://${sub}.buildlish.com`
@@ -46,51 +43,50 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-white/[0.04]">
+    <div className="min-h-screen flex flex-col bg-white">
+      <header className="border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/logo-white.svg" alt="Buildlish" className="h-6" />
+            <img src="/logo.svg" alt="Buildlish" className="h-5 w-auto" />
           </Link>
-          <Link href="/signup" className="text-[13px] text-gray-400 hover:text-white">Create account</Link>
+          <Link href="/signup" className="text-[13px] text-zinc-600 hover:text-zinc-950">Create account</Link>
         </div>
       </header>
 
-      <div className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md">
-          <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-            <div className="absolute top-[-300px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-brand-500/[0.08] rounded-full blur-[140px] animate-glow-pulse" />
-          </div>
+      <div className="flex-1 flex items-center justify-center px-4 py-10 relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 dot-grid pointer-events-none" />
+        <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-[640px] h-[360px] prompt-halo -z-10 pointer-events-none" />
 
+        <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-full px-3.5 py-1 text-[12px] text-gray-300 mb-5">
-              <Sparkles size={12} className="text-brand-400" />
-              Welcome back
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-[12.5px] text-zinc-600 shadow-sm mb-5">
+              <Sparkles size={12} className="text-violet-600" />
+              <span className="font-semibold text-zinc-900">Welcome back</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-zinc-950 mb-2">
               Sign in to Buildlish
             </h1>
-            <p className="text-[14px] text-gray-400">
-              We'll route you to your workspace automatically.
+            <p className="text-[14px] text-zinc-600">
+              We'll take you straight to your workspace.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[13px] font-medium text-gray-300 mb-2">Email</label>
+              <label className="block text-[13px] font-medium text-zinc-700 mb-2">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 autoComplete="email"
-                className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+                className="w-full bg-white border border-zinc-200 focus:border-zinc-400 rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-zinc-400 shadow-sm"
               />
             </div>
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[13px] font-medium text-gray-300">Password</label>
-                <Link href="/forgot" className="text-[12px] text-gray-500 hover:text-white">
+                <label className="text-[13px] font-medium text-zinc-700">Password</label>
+                <Link href="/forgot" className="text-[12px] text-zinc-500 hover:text-zinc-950">
                   Forgot?
                 </Link>
               </div>
@@ -100,12 +96,12 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Your password"
                 autoComplete="current-password"
-                className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-white/[0.16] rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-gray-600"
+                className="w-full bg-white border border-zinc-200 focus:border-zinc-400 rounded-xl px-4 py-2.5 text-[14px] outline-none placeholder:text-zinc-400 shadow-sm"
               />
             </div>
 
             {error && (
-              <div className="rounded-lg border border-red-500/30 bg-red-500/[0.06] text-red-300 text-[13px] px-3.5 py-2.5">
+              <div className="rounded-lg border border-red-200 bg-red-50 text-red-700 text-[13px] px-3.5 py-2.5">
                 {error}
               </div>
             )}
@@ -113,16 +109,16 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 bg-white text-[#09090b] font-semibold rounded-xl px-5 py-3 text-sm hover:bg-gray-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 bg-zinc-950 text-white font-medium rounded-xl px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors shadow-sm"
             >
               {loading ? <Loader2 size={15} className="animate-spin" /> : null}
               Sign in
               <ArrowRight size={15} />
             </button>
 
-            <p className="text-[12px] text-gray-500 text-center pt-2">
+            <p className="text-[12px] text-zinc-500 text-center pt-2">
               New here?{' '}
-              <Link href="/signup" className="text-gray-300 hover:text-white underline">
+              <Link href="/signup" className="text-zinc-700 hover:text-zinc-950 underline">
                 Create a workspace
               </Link>
             </p>

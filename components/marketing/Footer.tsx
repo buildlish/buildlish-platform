@@ -7,7 +7,6 @@ const COLUMNS = [
       { label: 'How it works', href: '/#how' },
       { label: 'Pricing',      href: '/pricing' },
       { label: 'Compare',      href: '/compare' },
-      { label: 'Open source',  href: 'https://github.com/buildlish/buildlish' },
     ],
   },
   {
@@ -23,16 +22,15 @@ const COLUMNS = [
   {
     title: 'Company',
     links: [
-      { label: 'GitHub',  href: 'https://github.com/buildlish/buildlish' },
       { label: 'Contact', href: 'mailto:hello@buildlish.com' },
+      { label: 'Status',  href: '/status' },
     ],
   },
   {
     title: 'Get started',
     links: [
-      { label: 'Sign in',      href: '/login' },
+      { label: 'Sign in',        href: '/login' },
       { label: 'Create account', href: '/signup' },
-      { label: 'Status',       href: '/status' },
     ],
   },
 ]
@@ -45,7 +43,7 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-4 lg:col-span-1">
             <img src="/logo.svg" alt="Buildlish" className="h-5 w-auto mb-4" />
             <p className="text-[13px] text-zinc-500 max-w-xs leading-relaxed">
-              The prompt-to-business platform. One sentence, a working operating system.
+              Tell us about your business. We'll build it.
             </p>
           </div>
 
@@ -66,7 +64,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8 border-t border-zinc-200/80 text-[12px] text-zinc-500">
-          <div>© {new Date().getFullYear()} Buildlish · Open source under MIT</div>
+          <div>© {new Date().getFullYear()} Buildlish · All rights reserved</div>
           <div className="flex items-center gap-5">
             <Link href="/legal/privacy" className="hover:text-zinc-950 transition-colors">Privacy</Link>
             <Link href="/legal/terms" className="hover:text-zinc-950 transition-colors">Terms</Link>

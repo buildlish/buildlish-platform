@@ -2,32 +2,32 @@ import { VsLayout } from '@/components/marketing/VsLayout'
 import type { VsRow } from '@/components/marketing/VsTable'
 
 const rows: VsRow[] = [
-  { feature: 'Prompt to working business',          detail: 'Type a sentence, get a working ERP.',                   competitor: 'no', buildlish: 'yes' },
-  { feature: 'Real foreign keys + joins',            detail: 'Notion relations are weak refs, not enforced.',          competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Row-level + column-level ACL',         detail: 'Notion permissions are page-level.',                      competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Workflows + automations',              detail: 'Notion Automations are rule-based; no Sagas.',            competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Invoicing + payments built-in',        detail: 'Notion: bring your own Stripe.',                          competitor: 'no', buildlish: 'yes' },
-  { feature: 'Docs + wikis + collaboration',         detail: "Notion's strength.",                                      competitor: 'yes', buildlish: 'partial' },
-  { feature: 'Per-tenant subdomain',                 detail: 'Custom domain costs extra on Notion.',                    competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Auto-generated REST / GraphQL / MCP',  detail: 'Notion API is read-mostly + slow.',                       competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Self-host · open source',              detail: 'MIT.',                                                    competitor: 'no', buildlish: 'yes' },
-  { feature: 'AI agents that act on your data',      detail: '665 MCP tools auto-generated.',                            competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Block-based editor for content',       detail: "Notion's killer feature.",                                 competitor: 'yes', buildlish: 'partial' },
-  { feature: 'Pricing for a small team',             detail: 'Notion $10/user; Buildlish from $29/workspace.',           competitor: 'yes', buildlish: 'yes' },
+  { feature: 'Open for business in 60 seconds',           detail: 'Describe what you do, walk away with a working setup.',          competitor: 'no',      buildlish: 'yes' },
+  { feature: 'Customers, orders, invoices all connected', detail: "Notion relations are loose — easy to lose track of who owes what.", competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Send invoices and get paid',                detail: 'Built in. Stop juggling Stripe + a separate invoicing tool.',    competitor: 'no',      buildlish: 'yes' },
+  { feature: 'Permissions per row, per column',           detail: 'Notion permissions are at the page level.',                       competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Multi-step workflows that never lose data', detail: 'Notion Automations are rule-based and fragile.',                  competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Docs and team wiki',                        detail: "Notion's strength.",                                              competitor: 'yes',     buildlish: 'partial' },
+  { feature: 'Your own private workspace and domain',     detail: 'Custom domains cost extra on Notion.',                            competitor: 'partial', buildlish: 'yes' },
+  { feature: 'An AI assistant that acts on your data',    detail: 'Not just a chatbot — it can update records and run workflows.',   competitor: 'partial', buildlish: 'yes' },
+  { feature: 'A real customer portal',                    detail: 'Customers view orders, pay invoices, book appointments.',          competitor: 'no',      buildlish: 'yes' },
+  { feature: 'Beautiful block-based editor',              detail: "Notion's killer feature.",                                         competitor: 'yes',     buildlish: 'partial' },
+  { feature: 'Works on phone, tablet, laptop',            detail: 'Both ship apps everywhere.',                                       competitor: 'yes',     buildlish: 'yes' },
+  { feature: 'Affordable for small teams',                detail: 'Notion $10/user; Buildlish from $29 for the whole business.',     competitor: 'partial', buildlish: 'yes' },
 ]
 
 export const metadata = {
-  title: 'Buildlish vs Notion — Docs, or a real business platform?',
-  description: 'Notion is a wiki with tables. Buildlish ships an ERP — real database, workflows, billing, AI agents.',
+  title: 'Buildlish vs Notion — Docs, or a real business?',
+  description: 'Notion is a wiki with tables. Buildlish runs your whole business — customers, invoices, workflows, AI assistant — from one sentence.',
 }
 
 export default function Page() {
   return (
     <VsLayout
       competitorName="Notion"
-      competitorTagline="A docs and wiki tool with lightweight databases. Great for content; weak for operations."
-      tagline="Notion writes docs. Buildlish writes businesses."
-      body="Notion is the best collaborative wiki in the world. But its databases are flat, its automations are toys, and you'll outgrow it the day you bill a customer. Buildlish gives you the operating system Notion's tables aspire to be."
+      competitorTagline="A docs and wiki tool with lightweight databases. Great for notes; weak for the actual operations of a business."
+      tagline="Notion writes docs. Buildlish runs businesses."
+      body="Notion is the best collaborative wiki in the world. But its databases are flat and its automations are toys — you outgrow it the day you send your first invoice. Buildlish gives you the operating system Notion's tables aspire to be."
       rows={rows}
     />
   )

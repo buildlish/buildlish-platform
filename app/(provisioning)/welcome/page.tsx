@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
-  Loader2, CheckCircle2, Sparkles, Database, Workflow, Bot, Globe, ArrowRight,
+  Loader2, CheckCircle2, Sparkles, Users, Workflow, Bot, Globe, ArrowRight,
 } from 'lucide-react'
 
 interface Provisioning {
@@ -14,11 +14,11 @@ interface Provisioning {
 }
 
 const STEPS = [
-  { id: 'parse',    label: 'Reading your business description',          icon: Sparkles },
-  { id: 'models',   label: 'Generating data models',                      icon: Database },
-  { id: 'workflows',label: 'Wiring workflows & AI agents',                icon: Workflow },
-  { id: 'agents',   label: 'Provisioning your subdomain',                 icon: Globe },
-  { id: 'ready',    label: 'Your workspace is ready',                     icon: Bot },
+  { id: 'parse',     label: 'Reading your business description', icon: Sparkles },
+  { id: 'setup',     label: 'Setting up your customers & products', icon: Users },
+  { id: 'workflows', label: 'Connecting workflows & your AI assistant', icon: Workflow },
+  { id: 'agents',    label: 'Opening your private workspace', icon: Globe },
+  { id: 'ready',     label: 'You’re open for business', icon: Bot },
 ]
 
 export default function WelcomePage() {
@@ -31,7 +31,6 @@ export default function WelcomePage() {
     if (raw) {
       try { setCtx(JSON.parse(raw) as Provisioning) } catch {}
     }
-    // Simulated step progression — wire to real provisioning API later
     const t1 = setTimeout(() => setStep(1), 1200)
     const t2 = setTimeout(() => setStep(2), 2600)
     const t3 = setTimeout(() => setStep(3), 4100)
@@ -43,30 +42,27 @@ export default function WelcomePage() {
   const workspaceUrl = ctx ? `https://${ctx.subdomain}.buildlish.com` : 'https://your-business.buildlish.com'
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      {/* Background glow */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-brand-500/[0.10] rounded-full blur-[140px] animate-glow-pulse" />
-      </div>
+    <div className="min-h-screen flex items-center justify-center px-4 bg-white relative overflow-hidden">
+      <div className="absolute inset-0 -z-10 dot-grid pointer-events-none" />
+      <div className="absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 w-[700px] h-[420px] prompt-halo -z-10 pointer-events-none" />
 
       <div className="w-full max-w-xl">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-full px-3.5 py-1 text-[12px] text-gray-300 mb-5">
-            <Sparkles size={12} className="text-brand-400" />
-            Provisioning
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-[12.5px] text-zinc-600 shadow-sm mb-5">
+            <Sparkles size={12} className="text-violet-600" />
+            <span className="font-semibold text-zinc-900">{done ? 'Ready' : 'Setting up'}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-zinc-950 mb-2">
             {done ? 'Your workspace is live' : `Building ${ctx?.businessName || 'your business'}…`}
           </h1>
-          <p className="text-[14px] text-gray-400">
+          <p className="text-[14px] text-zinc-600">
             {done
               ? 'Click below to open your new workspace.'
               : 'This usually takes under 60 seconds.'}
           </p>
         </div>
 
-        {/* Step list */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 mb-6">
+        <div className="card-soft p-5 mb-6">
           <ul className="space-y-3">
             {STEPS.map((s, i) => {
               const Icon = s.icon
@@ -74,13 +70,14 @@ export default function WelcomePage() {
               return (
                 <li key={s.id} className="flex items-center gap-3">
                   <div
-                    className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
+                    className={[
+                      'shrink-0 w-7 h-7 rounded-full flex items-center justify-center ring-1',
                       status === 'done'
-                        ? 'bg-emerald-500/15 text-emerald-400'
+                        ? 'bg-emerald-50 text-emerald-600 ring-emerald-200'
                         : status === 'active'
-                        ? 'bg-brand-500/15 text-brand-400'
-                        : 'bg-white/[0.04] text-gray-600'
-                    }`}
+                        ? 'bg-violet-50 text-violet-700 ring-violet-200'
+                        : 'bg-zinc-50 text-zinc-400 ring-zinc-200',
+                    ].join(' ')}
                   >
                     {status === 'done' ? (
                       <CheckCircle2 size={15} />
@@ -91,13 +88,14 @@ export default function WelcomePage() {
                     )}
                   </div>
                   <span
-                    className={`text-[14px] ${
+                    className={[
+                      'text-[14px]',
                       status === 'done'
-                        ? 'text-gray-300'
+                        ? 'text-zinc-600'
                         : status === 'active'
-                        ? 'text-white'
-                        : 'text-gray-500'
-                    }`}
+                        ? 'text-zinc-950 font-medium'
+                        : 'text-zinc-400',
+                    ].join(' ')}
                   >
                     {s.label}
                   </span>
@@ -107,24 +105,23 @@ export default function WelcomePage() {
           </ul>
         </div>
 
-        {/* CTA */}
         {done ? (
           <a
             href={workspaceUrl}
-            className="w-full inline-flex items-center justify-center gap-2 bg-white text-[#09090b] font-semibold rounded-xl px-5 py-3 text-sm hover:bg-gray-200 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 bg-zinc-950 text-white font-medium rounded-xl px-5 py-3 text-sm hover:bg-zinc-800 transition-colors shadow-sm"
           >
             Open <span className="font-mono text-[13px]">{workspaceUrl.replace('https://', '')}</span>
             <ArrowRight size={15} />
           </a>
         ) : (
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[12.5px] text-gray-500 text-center">
-            <span className="font-mono text-gray-400">{ctx?.subdomain || 'your-business'}.buildlish.com</span>
+          <div className="card-soft px-4 py-3 text-[12.5px] text-zinc-600 text-center">
+            <span className="font-mono text-zinc-950">{ctx?.subdomain || 'your-business'}.buildlish.com</span>
             {' '} will be ready in a moment.
           </div>
         )}
 
-        <p className="text-[12px] text-gray-500 text-center mt-6">
-          <Link href="/" className="hover:text-white underline">Return home</Link>
+        <p className="text-[12px] text-zinc-500 text-center mt-6">
+          <Link href="/" className="hover:text-zinc-950 underline">Return home</Link>
         </p>
       </div>
     </div>

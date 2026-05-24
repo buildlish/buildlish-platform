@@ -2,32 +2,30 @@ import { VsLayout } from '@/components/marketing/VsLayout'
 import type { VsRow } from '@/components/marketing/VsTable'
 
 const rows: VsRow[] = [
-  { feature: 'Prompt to working business',         detail: 'Sentence in, ERP out. Odoo needs weeks of setup.',   competitor: 'no', buildlish: 'yes' },
-  { feature: 'AI-first / MCP server built-in',     detail: '665 tools auto-exposed for Claude/GPT.',              competitor: 'no', buildlish: 'yes' },
-  { feature: 'Modern stack (TypeScript + React)',   detail: 'Odoo is Python + XML templates.',                     competitor: 'no', buildlish: 'yes' },
-  { feature: 'No-code Saga editor for workflows',   detail: 'Distributed transactions with compensation.',          competitor: 'no', buildlish: 'yes' },
-  { feature: 'Federated modules across servers',     detail: 'Run CRM, accounting, inventory on different hosts.', competitor: 'no', buildlish: 'yes' },
-  { feature: 'Full module library',                  detail: 'CRM, sales, accounting, inventory, HR, etc.',         competitor: 'yes', buildlish: 'yes' },
-  { feature: 'POS · manufacturing · e-commerce',     detail: "Odoo's depth across verticals.",                       competitor: 'yes', buildlish: 'partial' },
-  { feature: 'Per-tenant subdomain · auto-provisioning', detail: 'Odoo SaaS exists but heavy.',                      competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Open source · MIT',                    detail: 'Odoo Community is LGPL; Enterprise is proprietary.',   competitor: 'partial', buildlish: 'yes' },
-  { feature: 'Time to first record',                  detail: 'Buildlish: 60 seconds. Odoo: hours-to-weeks.',         competitor: 'no', buildlish: 'yes' },
-  { feature: 'Mobile-first UI',                       detail: 'Odoo desktop-first; mobile is an afterthought.',       competitor: 'partial', buildlish: 'yes' },
-  { feature: '20+ years of ecosystem · 30k+ apps',     detail: "Odoo's depth and partner network.",                    competitor: 'yes', buildlish: 'no' },
+  { feature: 'Open for business in 60 seconds',           detail: 'Buildlish: a sentence. Odoo: weeks of consultants.',             competitor: 'no',      buildlish: 'yes' },
+  { feature: 'An AI assistant that runs the busywork',    detail: 'Built in, knows your business, can take action.',                competitor: 'no',      buildlish: 'yes' },
+  { feature: 'Modern interface, fast on any device',      detail: 'Odoo feels dated; mobile is an afterthought.',                   competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Drag-and-drop workflows, no code',          detail: 'Design how your business runs visually — no developer required.', competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Customers, sales, inventory, accounting',   detail: 'Both cover the core modules of a real business.',                competitor: 'yes',     buildlish: 'yes' },
+  { feature: 'POS, manufacturing, e-commerce add-ons',    detail: "Odoo's depth across niche verticals.",                            competitor: 'yes',     buildlish: 'partial' },
+  { feature: 'Your own private workspace, ready in 60s',  detail: 'Odoo SaaS exists but takes setup.',                              competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Predictable, simple pricing',               detail: "Odoo's pricing is module-by-module + Enterprise tiers.",          competitor: 'partial', buildlish: 'yes' },
+  { feature: 'Time to your first invoice',                detail: 'Buildlish: minutes. Odoo: hours to weeks.',                       competitor: 'no',      buildlish: 'yes' },
+  { feature: '20+ years of niche modules',                detail: "Odoo's mature ecosystem and partner network.",                    competitor: 'yes',     buildlish: 'no' },
 ]
 
 export const metadata = {
-  title: 'Buildlish vs Odoo — Same domain, modern stack.',
-  description: 'Odoo takes weeks. Buildlish takes 60 seconds. Same coverage, modern stack, agent-first.',
+  title: 'Buildlish vs Odoo — Same coverage. 60 seconds, not 6 weeks.',
+  description: "Odoo covers a lot but takes weeks to deploy. Buildlish covers the same ground, opens in 60 seconds, and the AI assistant handles the busywork.",
 }
 
 export default function Page() {
   return (
     <VsLayout
       competitorName="Odoo"
-      competitorTagline="Open-source ERP in Python + XML. Deep module library; slow to deploy and customize."
-      tagline="Odoo's coverage, Buildlish's velocity."
-      body="Odoo covers more verticals than anyone — 20 years of ecosystem. But every deployment is a consulting project. Buildlish takes Odoo's domain coverage and ships it on a modern stack that boots in seconds, talks to AI natively, and lets non-technical operators build the thing they need from a prompt."
+      competitorTagline="A classic ERP with a deep module library. Powerful but slow to deploy and heavy to customize."
+      tagline="Odoo's coverage. Buildlish's speed."
+      body="Odoo covers more business types than almost anyone — 20 years of work. But every deployment is a consulting project. Buildlish gives you the same kind of coverage, opens in 60 seconds, and lets non-technical operators shape the system from a sentence."
       rows={rows}
     />
   )

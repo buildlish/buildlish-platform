@@ -1,21 +1,21 @@
 import {
-  Users, Package, FileText, Workflow, Sparkles, Globe,
-  Lock, BarChart3, Smartphone, Code2, Zap, Database,
+  Users, Package, Receipt, Workflow, Bot, Globe,
+  Lock, BarChart3, Smartphone, Plug, Zap, MessageSquare,
 } from 'lucide-react'
 
 const FEATURES = [
-  { icon: Users,      title: 'CRM & Contacts',     body: 'Customers, vendors, leads, partners — one polymorphic table that powers every workflow.' },
-  { icon: Package,    title: 'Catalog',            body: 'Goods, services, subscriptions, digital. Pricelists, units, bundles.' },
-  { icon: FileText,   title: 'Invoicing',          body: 'Customer invoices, vendor bills, credit notes, partial payments, multi-currency.' },
-  { icon: Workflow,   title: 'Workflows',          body: 'No-code Saga editor for distributed transactions across modules. Quote-to-cash in minutes.' },
-  { icon: Sparkles,   title: 'AI agents',          body: '665 MCP tools auto-generated from your models. Talk to your data — and let agents act.' },
-  { icon: Globe,      title: 'Your subdomain',     body: 'business.buildlish.com — your team, your data, your branding. Custom domains supported.' },
-  { icon: Lock,       title: 'Bank-grade ACL',     body: 'Row-level security, field-level permissions, full audit trail, SOC 2-ready.' },
-  { icon: BarChart3,  title: 'Reports + BI',       body: 'Pivot, dashboards, PDF/Excel exports, scheduled deliveries.' },
-  { icon: Smartphone, title: 'Mobile-ready',       body: 'Every view renders responsive. PWA support out of the box.' },
-  { icon: Code2,      title: 'Open architecture',  body: 'REST · GraphQL · WebSocket · gRPC · MCP — pick your transport.' },
-  { icon: Zap,        title: 'Real-time',          body: 'Live invalidation across tabs and teammates. WebSocket-powered by default.' },
-  { icon: Database,   title: 'Your data, your DB', body: 'Postgres-native. Self-host the open-source core or let us run it for you.' },
+  { icon: Users,         title: 'Customers & leads',     body: 'Every customer, supplier, and lead in one place. Notes, history, and reminders so nothing falls through the cracks.' },
+  { icon: Package,       title: 'Products & services',   body: 'Your full catalog — items, services, subscriptions, bundles. Pricing, units, and stock that stays in sync.' },
+  { icon: Receipt,       title: 'Invoices & payments',   body: 'Send invoices in seconds. Get paid by card or bank transfer. Track who owes what without spreadsheets.' },
+  { icon: Workflow,      title: 'Workflows on autopilot',body: 'Drag-and-drop the way your business runs. Quotes to orders, orders to invoices — automatic and reliable.' },
+  { icon: Bot,           title: 'Your AI assistant',     body: 'Ask anything about your business. Let the assistant handle the busywork while you focus on the customer.' },
+  { icon: Globe,         title: 'Your own workspace',    body: 'yourbusiness.buildlish.com — your branding, your team, your private space. Custom domains supported.' },
+  { icon: Lock,          title: 'Bank-level security',   body: 'Only the right people see the right things. Every change is recorded. Sleep at night.' },
+  { icon: BarChart3,     title: 'Reports you’ll use',    body: 'Live dashboards, simple charts, one-click PDF exports. See how the business is doing without asking anyone.' },
+  { icon: Smartphone,    title: 'Works on any device',   body: 'Phone, tablet, laptop. Take orders at the counter, send invoices from the car, manage from the couch.' },
+  { icon: Plug,          title: 'Connects to your tools',body: 'Plug in Stripe, email, calendar, payments, shipping — and dozens more. Your existing tools keep working.' },
+  { icon: Zap,           title: 'Always in sync',        body: 'When your team adds something, you see it instantly. No refresh, no duplicates, no “which copy is right?”' },
+  { icon: MessageSquare, title: 'A portal for customers',body: 'Let customers view orders, pay invoices, book appointments — under your brand, on your own domain.' },
 ]
 
 export function WhatYouGet() {
@@ -29,11 +29,11 @@ export function WhatYouGet() {
             <span className="h-px w-6 bg-violet-300/70" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">
-            Everything a real business needs — generated, not assembled
+            Everything a real business needs — already there, day one
           </h2>
           <p className="mt-4 text-[15px] text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-            ClickUp gives you tasks. Notion gives you docs. Airtable gives you tables.
-            <span className="text-zinc-900 font-medium"> Buildlish gives you the operating system.</span>
+            Stop stitching together a spreadsheet, an inbox, an invoicing app, and a notes tool.
+            <span className="text-zinc-900 font-medium"> Buildlish is the one place your business runs from.</span>
           </p>
         </div>
 

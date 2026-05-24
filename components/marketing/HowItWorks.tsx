@@ -1,20 +1,20 @@
-import { PenLine, Cpu, Rocket } from 'lucide-react'
+import { PenLine, Wand2, Rocket } from 'lucide-react'
 
 const STEPS = [
   {
     icon: PenLine,
-    title: 'Describe it',
-    body: 'Write what your business does in plain English. A car dealer. A clinic. A law firm. Whatever you actually run.',
+    title: 'Tell us about your business',
+    body: 'Write what you do in normal English. A car dealer. A clinic. A bakery. A law firm. We take it from there.',
   },
   {
-    icon: Cpu,
-    title: 'Buildlish builds it',
-    body: 'In under a minute, agents generate your data model, REST and GraphQL, the React UI, workflows, MCP server, and a customer portal.',
+    icon: Wand2,
+    title: 'We build it for you',
+    body: 'In under a minute, Buildlish sets up your customer list, product catalog, invoices, workflows, and AI assistant — tuned to the kind of business you described.',
   },
   {
     icon: Rocket,
-    title: 'You operate',
-    body: 'Your workspace boots at yourbusiness.buildlish.com. Invite your team, plug in payments, and start invoicing today.',
+    title: 'Open the doors',
+    body: 'Your workspace is live at yourbusiness.buildlish.com. Invite your team, send your first invoice, and start running.',
   },
 ]
 
@@ -32,7 +32,7 @@ export function HowItWorks() {
             From a sentence to a running business in three steps
           </h2>
           <p className="mt-4 text-[15px] text-zinc-600 max-w-xl mx-auto leading-relaxed">
-            No setup wizards. No template configuration. The platform writes itself around what you say.
+            No setup wizards. No templates to wrestle with. The system shapes itself to your business — not the other way around.
           </p>
         </div>
 

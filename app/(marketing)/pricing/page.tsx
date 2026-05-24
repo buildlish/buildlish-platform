@@ -4,78 +4,78 @@ import { Check, Sparkles } from 'lucide-react'
 
 const TIERS = [
   {
-    name: 'Open Source',
+    name: 'Starter',
     price: 'Free',
-    cadence: 'self-hosted',
-    description: 'Run the full Buildlish framework yourself. Forever free under MIT.',
-    cta: { label: 'View on GitHub', href: 'https://github.com/buildlish/buildlish' },
+    cadence: 'forever, for one business',
+    description: 'Run a real business without paying a cent. Made for solo founders and one-person operations.',
+    cta: { label: 'Start free', href: '/signup' },
     highlight: false,
     features: [
-      'Full ERP framework — every module',
-      'Postgres + Redis on your infra',
-      'REST · GraphQL · WebSocket · gRPC · MCP',
-      'Self-host on any cloud',
-      'Community support (Discord + GitHub)',
-      'MIT license — fork freely',
+      'Everything in Buildlish — every feature on',
+      'Customers, products, invoices, workflows',
+      'Your AI assistant included',
+      'Your own workspace at yourbusiness.buildlish.com',
+      'Up to 3 team members',
+      'Email support',
     ],
   },
   {
-    name: 'Cloud',
+    name: 'Growth',
     price: '$29',
-    cadence: 'per workspace / month',
-    description: 'We run it for you. One sentence becomes a working business on your subdomain.',
+    cadence: 'per month, per business',
+    description: 'For teams that have outgrown spreadsheets. Run the whole operation in one place.',
     cta: { label: 'Start free for 14 days', href: '/signup' },
     highlight: true,
     features: [
-      'Everything in Open Source',
-      'Hosted at yourbusiness.buildlish.com',
-      'Prompt-to-business onboarding',
-      'Built-in AI agents (Claude/GPT)',
-      'Auto-backups + 99.9% uptime SLA',
-      'Unlimited users · pay per active seat',
-      'Email + chat support',
+      'Everything in Starter',
+      'Unlimited team members',
+      'Customer portal under your own domain',
+      'Live dashboards + scheduled reports',
+      'Connect Stripe, email, calendar, and more',
+      'Automatic daily backups',
+      'Priority email + chat support',
     ],
   },
   {
     name: 'Enterprise',
-    price: 'Custom',
-    cadence: 'annual contract',
-    description: 'Single-tenant deployment, SSO, audit, on-prem option, dedicated AI tooling.',
-    cta: { label: 'Talk to sales', href: 'mailto:sales@buildlish.com' },
+    price: 'Let’s talk',
+    cadence: 'annual',
+    description: 'For larger teams and regulated industries. Custom controls, dedicated support, white-glove onboarding.',
+    cta: { label: 'Talk to us', href: 'mailto:sales@buildlish.com' },
     highlight: false,
     features: [
-      'Everything in Cloud',
-      'Single-tenant or on-prem',
-      'SSO (SAML / OIDC)',
-      'SOC 2 + HIPAA-ready controls',
-      'Dedicated AI fine-tuning on your data',
-      'Custom SLAs · 24/7 support',
+      'Everything in Growth',
+      'Single sign-on for your team',
+      'Advanced audit + access controls',
+      'AI assistant trained on your business',
+      'Dedicated success manager',
       'Migration & training included',
+      'Custom uptime guarantees',
     ],
   },
 ]
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <Nav />
 
-      <section className="relative pt-32 sm:pt-40 pb-16">
-        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-500/[0.08] rounded-full blur-[140px] animate-glow-pulse" />
-        </div>
+      <section className="relative pt-32 sm:pt-40 pb-16 overflow-hidden">
+        <div className="absolute inset-0 -z-10 dot-grid pointer-events-none" />
+        <div className="absolute left-1/2 top-[35%] -translate-x-1/2 -translate-y-1/2 w-[820px] h-[420px] prompt-halo -z-10 pointer-events-none" />
+
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
           <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-full px-4 py-1.5 text-[13px] text-gray-300">
-              <Sparkles size={13} className="text-brand-400" /> Simple pricing
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-[12.5px] text-zinc-600 shadow-sm">
+              <Sparkles size={12} className="text-violet-600" />
+              <span className="font-semibold text-zinc-900">Simple pricing</span>
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-zinc-950">
             Free to start. Pay when it earns its keep.
           </h1>
-          <p className="text-gray-400 max-w-xl mx-auto">
-            Run the open-source core for free, anywhere. Or let us host with the
-            agentic features baked in — no DevOps, no API plumbing, just describe and ship.
+          <p className="mt-4 text-[15px] text-zinc-600 max-w-xl mx-auto leading-relaxed">
+            Run your whole business free forever. Upgrade only when you outgrow it.
           </p>
         </div>
       </section>
@@ -86,37 +86,39 @@ export default function PricingPage() {
             {TIERS.map((t) => (
               <div
                 key={t.name}
-                className={`relative rounded-2xl p-8 border ${
+                className={[
+                  'relative rounded-2xl p-8 border',
                   t.highlight
-                    ? 'border-brand-500/40 bg-gradient-to-b from-brand-500/[0.08] to-transparent shadow-2xl shadow-brand-500/10'
-                    : 'border-white/[0.06] bg-white/[0.02]'
-                }`}
+                    ? 'border-violet-300 bg-gradient-to-b from-violet-50/60 to-white shadow-[0_24px_60px_-24px_rgba(124,58,237,0.18)]'
+                    : 'border-zinc-200 bg-white shadow-[0_1px_0_rgba(0,0,0,0.02),0_1px_2px_rgba(0,0,0,0.04)]',
+                ].join(' ')}
               >
                 {t.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-gradient-to-r from-brand-500 to-accent-500 text-white text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-violet-600 text-white text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1">
                     Most popular
                   </div>
                 )}
-                <h3 className="text-lg font-semibold mb-2">{t.name}</h3>
+                <h3 className="text-lg font-semibold text-zinc-950 mb-2">{t.name}</h3>
                 <div className="flex items-baseline gap-1.5 mb-2">
-                  <span className="text-4xl font-extrabold tracking-tight">{t.price}</span>
-                  <span className="text-[13px] text-gray-500">{t.cadence}</span>
+                  <span className="text-4xl font-semibold tracking-tight text-zinc-950">{t.price}</span>
+                  <span className="text-[13px] text-zinc-500">{t.cadence}</span>
                 </div>
-                <p className="text-[13.5px] text-gray-400 leading-relaxed mb-6">{t.description}</p>
+                <p className="text-[13.5px] text-zinc-600 leading-relaxed mb-6">{t.description}</p>
                 <Link
                   href={t.cta.href}
-                  className={`block text-center text-[14px] font-medium rounded-xl px-4 py-2.5 transition-colors mb-6 ${
+                  className={[
+                    'block text-center text-[14px] font-medium rounded-xl px-4 py-2.5 transition-colors mb-6',
                     t.highlight
-                      ? 'bg-white text-[#09090b] hover:bg-gray-200'
-                      : 'bg-white/[0.04] text-white border border-white/10 hover:bg-white/[0.08]'
-                  }`}
+                      ? 'bg-zinc-950 text-white hover:bg-zinc-800'
+                      : 'bg-white text-zinc-950 border border-zinc-200 hover:bg-zinc-50',
+                  ].join(' ')}
                 >
                   {t.cta.label}
                 </Link>
                 <ul className="space-y-2.5">
                   {t.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-gray-300">
-                      <Check size={15} className="text-brand-400 shrink-0 mt-0.5" />
+                    <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-zinc-700">
+                      <Check size={15} className="text-violet-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -125,9 +127,9 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <p className="text-center text-[12px] text-gray-500 mt-10">
-            Prices in USD. Volume discounts available. Need an invoice? Email{' '}
-            <a href="mailto:sales@buildlish.com" className="underline hover:text-white">
+          <p className="text-center text-[12px] text-zinc-500 mt-10">
+            Prices in USD. Need a custom quote or annual invoice? Email{' '}
+            <a href="mailto:sales@buildlish.com" className="underline hover:text-zinc-950">
               sales@buildlish.com
             </a>
           </p>

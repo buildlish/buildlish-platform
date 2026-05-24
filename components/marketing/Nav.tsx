@@ -7,9 +7,9 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 
 const LINKS = [
   { label: 'How it works', href: '/#how' },
+  { label: 'What you get', href: '/#prompt' },
   { label: 'Pricing',      href: '/pricing' },
   { label: 'Compare',      href: '/compare' },
-  { label: 'Open source',  href: 'https://github.com/buildlish/buildlish' },
 ]
 
 export function Nav() {

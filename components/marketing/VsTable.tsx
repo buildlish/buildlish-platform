@@ -17,20 +17,20 @@ export interface VsTableProps {
 const Cell = ({ s }: { s: 'yes' | 'partial' | 'no' }) => {
   if (s === 'yes') {
     return (
-      <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/15 text-emerald-400">
+      <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
         <Check size={15} strokeWidth={3} />
       </div>
     )
   }
   if (s === 'partial') {
     return (
-      <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/15 text-amber-400">
+      <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-200">
         <Minus size={15} strokeWidth={3} />
       </div>
     )
   }
   return (
-    <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/[0.04] text-gray-600">
+    <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-zinc-100 text-zinc-400 ring-1 ring-zinc-200">
       <X size={15} strokeWidth={3} />
     </div>
   )
@@ -38,23 +38,25 @@ const Cell = ({ s }: { s: 'yes' | 'partial' | 'no' }) => {
 
 export function VsTable({ competitorName, rows }: VsTableProps) {
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] overflow-hidden">
-      <div className="hidden sm:grid grid-cols-[1fr_160px_160px] gap-2 px-6 py-4 border-b border-white/[0.06] text-[12px] uppercase tracking-wider text-gray-500 font-medium">
+    <div className="card-soft overflow-hidden">
+      <div className="hidden sm:grid grid-cols-[1fr_160px_160px] gap-2 px-6 py-4 border-b border-zinc-200/80 text-[11px] uppercase tracking-[0.12em] text-zinc-500 font-semibold bg-zinc-50/60">
         <div>Feature</div>
         <div className="text-center">{competitorName}</div>
-        <div className="text-center text-brand-400 font-semibold">Buildlish</div>
+        <div className="text-center text-violet-700">Buildlish</div>
       </div>
       {rows.map((r, i) => (
         <div
           key={r.feature}
-          className={`grid grid-cols-[1fr_60px_60px] sm:grid-cols-[1fr_160px_160px] gap-2 px-4 sm:px-6 py-4 items-center ${
-            i < rows.length - 1 ? 'border-b border-white/[0.04]' : ''
-          }`}
+          className={[
+            'grid grid-cols-[1fr_60px_60px] sm:grid-cols-[1fr_160px_160px]',
+            'gap-2 px-4 sm:px-6 py-4 items-center',
+            i < rows.length - 1 ? 'border-b border-zinc-100' : '',
+          ].join(' ')}
         >
           <div>
-            <div className="text-[14px] text-gray-200">{r.feature}</div>
+            <div className="text-[14px] text-zinc-900">{r.feature}</div>
             {r.detail && (
-              <div className="text-[12px] text-gray-500 mt-0.5 leading-relaxed">{r.detail}</div>
+              <div className="text-[12.5px] text-zinc-500 mt-0.5 leading-relaxed">{r.detail}</div>
             )}
           </div>
           <div className="flex justify-center">

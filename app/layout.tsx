@@ -5,26 +5,38 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'Buildlish — The Open-Source Framework for Business Applications',
-  description: 'Define models declaratively. Get database, REST API, React UI, and AI tools automatically. Build ERP, CRM, or any business app in TypeScript.',
-  keywords: ['open-source', 'erp', 'crm', 'framework', 'typescript', 'react', 'mcp', 'ai', 'business-apps'],
+  title: 'Buildlish — Describe your business. Open for business tonight.',
+  description:
+    'Tell Buildlish what you do. We set up your customers, products, invoices, workflows, and AI assistant — live on your own workspace in under a minute. No setup. No training. No code.',
+  keywords: [
+    'small business software',
+    'crm',
+    'invoicing',
+    'erp',
+    'ai assistant',
+    'business operations',
+    'customer portal',
+    'business platform',
+  ],
   openGraph: {
-    title: 'Buildlish — The Open-Source Framework for Business Applications',
-    description: 'Define models declaratively. Get database, REST API, React UI, and AI tools automatically.',
+    title: 'Buildlish — Describe your business. Open for business tonight.',
+    description:
+      'Tell us what you do. We build your customers, products, invoices, workflows, and AI assistant — live in under a minute.',
     url: 'https://buildlish.com',
     siteName: 'Buildlish',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Buildlish — Open-Source Business Framework',
-    description: 'Define models. Get everything. Build ERP, CRM, or any business app in TypeScript.',
+    title: 'Buildlish — Describe your business. Open for business tonight.',
+    description:
+      'One sentence becomes a working business — customers, invoices, workflows, AI assistant — in 60 seconds.',
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} dark`}>
+    <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )

@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { ArrowRight, Check, X } from 'lucide-react'
 
 const ROWS: Array<{ feature: string; competitors: 'no' | 'partial' | 'yes'; buildlish: true }> = [
-  { feature: 'Prompt to working business in 60 seconds',     competitors: 'no',      buildlish: true },
-  { feature: 'Real relational database (not flat tables)',   competitors: 'partial', buildlish: true },
-  { feature: 'Per-tenant subdomain + isolation',             competitors: 'partial', buildlish: true },
-  { feature: '665 AI tools auto-generated from your data',   competitors: 'no',      buildlish: true },
-  { feature: 'Distributed transactions across modules',      competitors: 'no',      buildlish: true },
-  { feature: 'Open source, self-hostable',                   competitors: 'no',      buildlish: true },
-  { feature: 'REST + GraphQL + gRPC + MCP transports',       competitors: 'no',      buildlish: true },
-  { feature: 'No-code workflow editor',                      competitors: 'partial', buildlish: true },
+  { feature: 'A running business in under a minute',         competitors: 'no',      buildlish: true },
+  { feature: 'Customers, orders, and invoices all connected', competitors: 'partial', buildlish: true },
+  { feature: 'Your own private workspace, your branding',     competitors: 'partial', buildlish: true },
+  { feature: 'An AI assistant that knows your whole business', competitors: 'no',     buildlish: true },
+  { feature: 'Multi-step workflows that never lose data',     competitors: 'no',      buildlish: true },
+  { feature: 'A portal your customers can actually use',      competitors: 'partial', buildlish: true },
+  { feature: 'Drag-and-drop workflow builder, no code',       competitors: 'partial', buildlish: true },
+  { feature: 'Looks like one app, not 12 separate tools',     competitors: 'no',      buildlish: true },
 ]
 
 const COMPETITORS = ['ClickUp', 'Notion', 'Airtable', 'Odoo']
@@ -50,8 +50,8 @@ export function ComparisonTeaser() {
             None of them do this. We do.
           </h2>
           <p className="mt-4 text-[15px] text-zinc-600 max-w-xl mx-auto leading-relaxed">
-            The market is fragmented across tasks, docs, tables, and ERP.
-            Buildlish ships all of it — generated from a prompt.
+            Most tools give you a piece — tasks, docs, a spreadsheet, an invoice form.
+            Buildlish gives you the whole business, ready to operate.
           </p>
         </div>
 
