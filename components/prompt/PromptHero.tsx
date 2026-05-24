@@ -3,24 +3,30 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { ArrowUp, Sparkles, Database, Loader2 } from 'lucide-react'
+import { ArrowUp, Sparkles, Loader2, Globe, Workflow, Boxes, Bot } from 'lucide-react'
 
 const EXAMPLES = [
-  'A boutique car dealership with 30 vehicles, leads, financing, and service appointments',
+  'A boutique car dealership with 30 vehicles, lead pipeline, financing quotes, and a customer portal',
   'A medical clinic with patients, appointments, prescriptions, and HIPAA-style audit logs',
   'A consulting agency that bills hourly with time tracking, retainers, and Stripe invoicing',
-  'A coffee subscription business: products, recurring billing, Shopify-style storefront',
+  'A coffee subscription business: products, recurring billing, a Shopify-style storefront',
   'A property-management firm with units, tenants, leases, rent collection, and maintenance tickets',
   'A non-profit with donors, grants, programs, and impact reports',
 ]
 
-// Stagger entry: badge (i=0) → heading (1) → subtext (2) → prompt card (3) → chips (4)
+const TICKER = [
+  { icon: Boxes,    label: 'Data model' },
+  { icon: Workflow, label: 'Workflows' },
+  { icon: Bot,      label: 'AI agents' },
+  { icon: Globe,    label: 'Your subdomain' },
+]
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
+  hidden:  { opacity: 0, y: 24 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { delay: i * 0.12, duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
   }),
 }
 
@@ -32,95 +38,72 @@ export function PromptHero() {
   const submit = (text: string) => {
     const trimmed = text.trim()
     if (!trimmed || pending) return
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('bl_prompt', trimmed)
-    }
-    startTransition(() => {
-      router.push('/signup')
-    })
+    if (typeof window !== 'undefined') sessionStorage.setItem('bl_prompt', trimmed)
+    startTransition(() => router.push('/signup'))
   }
 
   return (
-    <section id="prompt" className="relative pt-32 sm:pt-40 pb-16 sm:pb-20">
-      {/* ── Ambient background ── */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-300px] left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-brand-500/[0.10] rounded-full blur-[150px] animate-glow-pulse" />
-        <div
-          className="absolute top-[50px] right-[-200px] w-[500px] h-[500px] bg-accent-500/[0.06] rounded-full blur-[120px] animate-glow-pulse"
-          style={{ animationDelay: '1.5s' }}
-        />
-        <div
-          className="absolute bottom-[-100px] left-[-100px] w-[400px] h-[400px] bg-emerald-500/[0.04] rounded-full blur-[100px] animate-glow-pulse"
-          style={{ animationDelay: '3s' }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-      </div>
+    <section
+      id="prompt"
+      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden"
+    >
+      {/* Ambient backdrop — faint dot grid + a soft prompt halo behind the input. */}
+      <div className="absolute inset-0 -z-10 dot-grid pointer-events-none" />
+      <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-[820px] h-[420px] prompt-halo -z-10 pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        {/* ── Pill badge ── */}
+        {/* ── Eyebrow ── */}
         <motion.div
           custom={0}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="flex justify-center mb-8"
+          className="flex justify-center mb-6"
         >
-          <div className="inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/[0.08] rounded-full px-4 py-1.5 text-[13px] text-gray-300">
-            <Sparkles size={13} className="text-brand-400" />
-            <span className="font-medium text-white">Prompt to Business</span>
-            <span className="text-gray-500">·</span>
-            <span>The agentic ERP</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-[12.5px] text-zinc-600 shadow-sm">
+            <Sparkles size={12} className="text-violet-600" />
+            <span className="font-semibold text-zinc-900">Prompt → Business</span>
+            <span className="text-zinc-300">·</span>
+            <span>Live in 60 seconds</span>
           </div>
         </motion.div>
 
-        {/* ── Heading (with inline icons) ── */}
+        {/* ── Hook headline ── */}
         <motion.h1
           custom={1}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-[clamp(2.5rem,6.5vw,5rem)] font-extrabold tracking-[-0.03em] leading-[1.02] mb-5"
+          className="text-[clamp(2.5rem,7vw,5.25rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-zinc-950"
         >
-          <Sparkles
-            size={28}
-            className="inline-block text-brand-400 mr-2 align-baseline"
-            style={{ position: 'relative', top: '-3px' }}
-          />
-          Describe your business.
+          Type your business.
           <br />
-          <span
-            className="bg-gradient-to-r from-brand-400 via-accent-400 to-emerald-400 bg-clip-text text-transparent animate-gradient-x"
-            style={{ backgroundSize: '200% auto' }}
-          >
-            Get a working ERP.
-            <Database
-              size={28}
-              className="inline-block text-emerald-400 ml-2 align-baseline"
-              style={{ position: 'relative', top: '-3px', WebkitTextFillColor: 'initial' }}
+          <span className="relative inline-block">
+            <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-emerald-500 bg-clip-text text-transparent">
+              Ship it tonight.
+            </span>
+            <span
+              aria-hidden
+              className="absolute -bottom-1 left-0 right-0 h-[6px] bg-gradient-to-r from-violet-200/60 via-indigo-200/40 to-emerald-200/40 blur-md"
             />
           </span>
         </motion.h1>
 
-        {/* ── Subtext ── */}
+        {/* ── Sub-hook ── */}
         <motion.p
           custom={2}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed"
+          className="mt-6 text-[17px] sm:text-[18px] text-zinc-600 max-w-2xl mx-auto leading-relaxed"
         >
-          Buildlish turns a sentence into a complete operations platform — contacts, products,
-          invoicing, workflows, AI agents — running on your own subdomain in 60&nbsp;seconds.
+          One sentence becomes a complete operating system —{' '}
+          <span className="text-zinc-900 font-medium">data model, REST &amp; GraphQL, UI, workflows, AI agents, and a customer portal</span>{' '}
+          — running on <span className="font-mono text-zinc-900">yourbusiness.buildlish.com</span>.
+          No templates. No setup. Cancel anytime.
         </motion.p>
 
-        {/* ── Prompt input ── */}
+        {/* ── The prompt: the centerpiece. ── */}
         <motion.div
           custom={3}
           variants={fadeUp}
@@ -135,8 +118,16 @@ export function PromptHero() {
             }}
             className="relative group"
           >
-            <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-brand-500/40 via-accent-500/40 to-emerald-500/40 opacity-60 group-focus-within:opacity-100 blur-sm transition-opacity" />
-            <div className="relative rounded-2xl bg-[#0a0a0c] border border-white/[0.08] focus-within:border-white/[0.16] shadow-2xl shadow-black/40">
+            {/* Soft glow that intensifies on focus */}
+            <div className="pointer-events-none absolute -inset-[2px] rounded-[22px] bg-gradient-to-r from-violet-400/35 via-indigo-400/25 to-emerald-400/25 opacity-50 blur-md transition-opacity duration-300 group-focus-within:opacity-100" />
+
+            <div className="relative rounded-[20px] bg-white border border-zinc-200 group-focus-within:border-zinc-300 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)]">
+              {/* Tiny label strip */}
+              <div className="flex items-center justify-between gap-2 px-4 pt-3.5 text-[11px] uppercase tracking-[0.14em] text-zinc-400">
+                <span className="font-medium">What do you want to build?</span>
+                <span className="hidden sm:inline">Enter ↵ to ship</span>
+              </div>
+
               <textarea
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
@@ -148,51 +139,57 @@ export function PromptHero() {
                 }}
                 placeholder="A car dealership with 30 vehicles, lead pipeline, financing quotes, and a customer portal…"
                 rows={3}
-                className="w-full bg-transparent text-white placeholder:text-gray-500 text-[15px] leading-relaxed px-5 py-4 pr-16 resize-none outline-none rounded-2xl"
+                className="w-full bg-transparent text-[16px] sm:text-[17px] leading-relaxed text-zinc-900 placeholder:text-zinc-400 px-4 pt-2 pb-3 pr-14 resize-none outline-none"
               />
+
               <motion.button
                 type="submit"
                 disabled={!value.trim() || pending}
-                whileHover={!value.trim() || pending ? {} : { scale: 1.04, filter: 'brightness(1.1)' }}
-                whileTap={!value.trim() || pending ? {} : { scale: 0.96 }}
-                aria-label="Generate business"
-                className="absolute bottom-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white text-[#09090b] disabled:opacity-40 disabled:cursor-not-allowed enabled:hover:bg-gray-200 transition-colors"
+                whileHover={!value.trim() || pending ? {} : { scale: 1.05 }}
+                whileTap={!value.trim() || pending ? {} : { scale: 0.95 }}
+                aria-label="Build my business"
+                className="absolute bottom-3 right-3 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-zinc-950 text-white disabled:bg-zinc-200 disabled:text-zinc-400 disabled:cursor-not-allowed transition-colors shadow-sm"
               >
-                {pending ? <Loader2 size={16} className="animate-spin" /> : <ArrowUp size={16} />}
+                {pending ? <Loader2 size={17} className="animate-spin" /> : <ArrowUp size={17} strokeWidth={2.4} />}
               </motion.button>
             </div>
           </form>
+
+          {/* Example chips */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-[12px] text-zinc-400 mr-1">Try:</span>
+            {EXAMPLES.slice(0, 3).map((ex) => (
+              <button
+                key={ex}
+                type="button"
+                onClick={() => setValue(ex)}
+                className="text-[12.5px] text-zinc-600 hover:text-zinc-900 bg-white hover:bg-zinc-50 border border-zinc-200 hover:border-zinc-300 rounded-full px-3 py-1.5 transition-colors max-w-[32ch] truncate text-start"
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
+
+          <p className="text-[12px] text-zinc-500 mt-5">
+            Free forever for one business · No credit card · Yours to export, fork, or self-host.
+          </p>
         </motion.div>
 
-        {/* ── Example chips ── */}
+        {/* ── What "shipping" actually means — ticker so the promise isn't abstract ── */}
         <motion.div
           custom={4}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="flex flex-wrap items-center justify-center gap-2 mt-5"
+          className="mt-14 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[12.5px] text-zinc-500"
         >
-          {EXAMPLES.slice(0, 3).map((ex) => (
-            <button
-              key={ex}
-              type="button"
-              onClick={() => setValue(ex)}
-              className="text-[12.5px] text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-full px-3.5 py-1.5 transition-colors text-start max-w-[28ch] truncate"
-            >
-              {ex}
-            </button>
+          <span className="font-medium text-zinc-700">You get, in one shot:</span>
+          {TICKER.map(({ icon: Icon, label }) => (
+            <span key={label} className="inline-flex items-center gap-1.5">
+              <Icon size={13} className="text-zinc-400" /> {label}
+            </span>
           ))}
         </motion.div>
-
-        <motion.p
-          custom={5}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-[11.5px] text-gray-500 mt-5"
-        >
-          Free forever for one business · No credit card · Cancel anytime
-        </motion.p>
       </div>
     </section>
   )

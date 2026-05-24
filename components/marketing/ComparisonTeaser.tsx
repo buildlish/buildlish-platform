@@ -17,20 +17,20 @@ const COMPETITORS = ['ClickUp', 'Notion', 'Airtable', 'Odoo']
 const Cell = ({ status }: { status: 'no' | 'partial' | 'yes' | true }) => {
   if (status === true || status === 'yes') {
     return (
-      <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-400">
+      <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
         <Check size={14} strokeWidth={3} />
       </div>
     )
   }
   if (status === 'partial') {
     return (
-      <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">
+      <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-200 text-[11px] font-bold">
         ~
       </div>
     )
   }
   return (
-    <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/[0.04] text-gray-600">
+    <div className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-zinc-100 text-zinc-400 ring-1 ring-zinc-200">
       <X size={14} strokeWidth={3} />
     </div>
   )
@@ -38,35 +38,42 @@ const Cell = ({ status }: { status: 'no' | 'partial' | 'yes' | true }) => {
 
 export function ComparisonTeaser() {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/[0.04]">
+    <section className="py-24 sm:py-32 border-t border-zinc-200/80 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-600 mb-4">
+            <span className="h-px w-6 bg-violet-300/70" />
+            Why Buildlish
+            <span className="h-px w-6 bg-violet-300/70" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">
             None of them do this. We do.
           </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="mt-4 text-[15px] text-zinc-600 max-w-xl mx-auto leading-relaxed">
             The market is fragmented across tasks, docs, tables, and ERP.
-            Buildlish is the only platform that ships all of it generated from a prompt.
+            Buildlish ships all of it — generated from a prompt.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] overflow-hidden">
-          <div className="hidden sm:grid grid-cols-[1fr_repeat(4,90px)_120px] gap-2 px-6 py-4 border-b border-white/[0.06] text-[12px] uppercase tracking-wider text-gray-500 font-medium">
+        <div className="card-soft overflow-hidden">
+          <div className="hidden sm:grid grid-cols-[1fr_repeat(4,90px)_120px] gap-2 px-6 py-4 border-b border-zinc-200/80 text-[11px] uppercase tracking-[0.12em] text-zinc-500 font-semibold bg-zinc-50/60">
             <div></div>
             {COMPETITORS.map((c) => (
               <div key={c} className="text-center">{c}</div>
             ))}
-            <div className="text-center text-brand-400 font-semibold">Buildlish</div>
+            <div className="text-center text-violet-700">Buildlish</div>
           </div>
 
           {ROWS.map((row, i) => (
             <div
               key={row.feature}
-              className={`grid grid-cols-[1fr_repeat(4,minmax(0,1fr))_minmax(0,1fr)] sm:grid-cols-[1fr_repeat(4,90px)_120px] gap-2 px-6 py-3.5 items-center text-[14px] ${
-                i < ROWS.length - 1 ? 'border-b border-white/[0.04]' : ''
-              }`}
+              className={[
+                'grid grid-cols-[1fr_repeat(4,minmax(0,1fr))_minmax(0,1fr)] sm:grid-cols-[1fr_repeat(4,90px)_120px]',
+                'gap-2 px-6 py-3.5 items-center text-[14px]',
+                i < ROWS.length - 1 ? 'border-b border-zinc-100' : '',
+              ].join(' ')}
             >
-              <div className="text-gray-300">{row.feature}</div>
+              <div className="text-zinc-800">{row.feature}</div>
               {COMPETITORS.map((c) => (
                 <div key={c} className="flex justify-center">
                   <Cell status={row.competitors} />
@@ -82,7 +89,7 @@ export function ComparisonTeaser() {
         <div className="text-center mt-8">
           <Link
             href="/compare"
-            className="inline-flex items-center gap-1.5 text-[14px] text-gray-300 hover:text-white border border-white/10 hover:border-white/20 rounded-lg px-4 py-2 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[14px] text-zinc-700 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-300 rounded-lg px-4 py-2 transition-colors"
           >
             See full side-by-side comparisons
             <ArrowRight size={14} />
