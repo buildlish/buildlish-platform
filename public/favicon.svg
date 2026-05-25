@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="32" height="32">
+  <defs>
+    <linearGradient id="fv-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78c8ff"/>
+      <stop offset="100%" stop-color="#5a9eff"/>
+    </linearGradient>
+    <linearGradient id="fv-bloom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb4d2"/>
+      <stop offset="100%" stop-color="#ff8eb8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="320" rx="80" fill="url(#fv-sky)"/>
+  <rect x="36" y="36" width="248" height="248" rx="64" fill="url(#fv-bloom)"/>
+  <rect x="80" y="80" width="160" height="160" rx="44" fill="#ffffff"/>
+  <g fill="#0a0a0d">
+    <rect x="120" y="130" width="22" height="60" rx="3"/>
+    <rect x="120" y="130" width="56" height="14" rx="3"/>
+    <rect x="120" y="152" width="62" height="14" rx="3"/>
+    <rect x="120" y="176" width="66" height="14" rx="3"/>
+    <rect x="170" y="130" width="12" height="60" rx="3"/>
+  </g>
+</svg>
